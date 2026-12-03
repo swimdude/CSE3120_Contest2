@@ -66,8 +66,11 @@ main PROC
 GameLoop:
     mov eax, 80
     call Delay
+    mov bl, ' '
+    call draw_obstacles
     call erase_player
     call handle_input
+    call move_obstacles
     mov bl, '#'
     call draw_obstacles
     call draw_player
@@ -118,5 +121,19 @@ DO_Loop:
     jb DO_Loop
     ret
 draw_obstacles ENDP
+
+move_obstacles PROC
+    mov esi, 0
+MO_Loop:
+    inc obsY[esi]
+    cmp obsY[esi], PLAYER_ROW
+    jbe MO_Next
+    call spawn_obstacle
+MO_Next:
+    inc esi
+    cmp esi, NUM_OBS
+    jb MO_Loop
+    ret
+move_obstacles ENDP
 
 END main
