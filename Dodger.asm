@@ -80,4 +80,13 @@ draw_player PROC
     ret
 draw_player ENDP
 
+spawn_obstacle PROC
+    mov eax, FIELD_W
+    call RandomRange
+    inc al
+    mov obsX[esi], al
+    mov obsY[esi], 0
+    ret
+spawn_obstacle ENDP
+
 END main
