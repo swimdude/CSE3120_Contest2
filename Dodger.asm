@@ -13,6 +13,8 @@ score   DWORD 0
 .code
 main PROC
     call Clrscr
+    call draw_player
+    call WaitMsg
     exit
 main ENDP
 
