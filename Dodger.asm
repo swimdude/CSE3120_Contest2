@@ -13,6 +13,7 @@ scoreMsg BYTE "Score: ",0
 gameOver BYTE 0
 overMsg  BYTE "GAME OVER",0
 delayMs  DWORD 100
+againMsg BYTE "Play again? (y/n): ",0
 
 .code
 draw_player PROC
@@ -183,7 +184,16 @@ GameLoop:
     mov edx, OFFSET overMsg
     call WriteString
     call Crlf
-    call WaitMsg
+    mov eax, 500
+    call Delay
+Flush:
+    call ReadKey
+    jnz Flush
+    mov edx, OFFSET againMsg
+    call WriteString
+    call ReadChar
+    cmp al, 'y'
+    je NewGame
     exit
 main ENDP
 END main
