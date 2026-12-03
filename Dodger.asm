@@ -11,6 +11,7 @@ obsY     BYTE NUM_OBS DUP(0)
 score    DWORD 0
 scoreMsg BYTE "Score: ",0
 gameOver BYTE 0
+overMsg  BYTE "GAME OVER",0
 
 .code
 draw_player PROC
@@ -154,6 +155,15 @@ GameLoop:
     call draw_obstacles
     call draw_player
     call draw_score
-    jmp GameLoop
+    cmp gameOver, 1
+    jne GameLoop
+    mov dh, PLAYER_ROW+5
+    mov dl, 0
+    call Gotoxy
+    mov edx, OFFSET overMsg
+    call WriteString
+    call Crlf
+    call WaitMsg
+    exit
 main ENDP
 END main
