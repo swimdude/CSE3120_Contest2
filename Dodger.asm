@@ -15,4 +15,14 @@ main PROC
     call Clrscr
     exit
 main ENDP
+
+draw_player PROC
+    mov dh, PLAYER_ROW
+    mov dl, playerX
+    call Gotoxy
+    mov al, '@'
+    call WriteChar
+    ret
+draw_player ENDP
+
 END main
