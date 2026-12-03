@@ -42,9 +42,26 @@ erase_player PROC
     ret
 erase_player ENDP
 
+draw_field PROC
+    mov dh, 0
+DF_Loop:
+    mov dl, 0
+    call Gotoxy
+    mov al, '|'
+    call WriteChar
+    mov dl, FIELD_W+1
+    call Gotoxy
+    call WriteChar
+    inc dh
+    cmp dh, PLAYER_ROW+2
+    jb DF_Loop
+    ret
+draw_field ENDP
+
 main PROC
     call Randomize
     call Clrscr
+    call draw_field
 GameLoop:
     mov eax, 80
     call Delay
