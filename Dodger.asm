@@ -68,6 +68,8 @@ GameLoop:
     call Delay
     call erase_player
     call handle_input
+    mov bl, '#'
+    call draw_obstacles
     call draw_player
     jmp GameLoop
 main ENDP
@@ -102,5 +104,19 @@ IO_Loop:
     jb IO_Loop
     ret
 init_obstacles ENDP
+
+draw_obstacles PROC
+    mov esi, 0
+DO_Loop:
+    mov dl, obsX[esi]
+    mov dh, obsY[esi]
+    call Gotoxy
+    mov al, bl
+    call WriteChar
+    inc esi
+    cmp esi, NUM_OBS
+    jb DO_Loop
+    ret
+draw_obstacles ENDP
 
 END main
