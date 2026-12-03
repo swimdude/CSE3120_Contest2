@@ -5,12 +5,30 @@ FIELD_W    = 40
 NUM_OBS    = 5
 
 .data
-playerX BYTE 20
-obsX    BYTE NUM_OBS DUP(0)
-obsY    BYTE NUM_OBS DUP(0)
-score   DWORD 0
+playerX  BYTE 20
+obsX     BYTE NUM_OBS DUP(0)
+obsY     BYTE NUM_OBS DUP(0)
+score    DWORD 0
+scoreMsg BYTE "Score: ",0          
 
 .code
+draw_player PROC
+    mov dh, PLAYER_ROW
+    mov dl, playerX
+    call Gotoxy
+    mov al, '@'
+    call WriteChar
+    ret
+draw_player ENDP
+
+erase_player PROC
+    mov dh, PLAYER_ROW
+    mov dl, playerX
+    call Gotoxy
+    mov al, ' '
+    call WriteChar
+    ret
+erase_player ENDP
 
 handle_input PROC
     call ReadKey
@@ -33,15 +51,6 @@ HI_Done:
     ret
 handle_input ENDP
 
-erase_player PROC
-    mov dh, PLAYER_ROW
-    mov dl, playerX
-    call Gotoxy
-    mov al, ' '
-    call WriteChar
-    ret
-erase_player ENDP
-
 draw_field PROC
     mov dh, 0
 DF_Loop:
@@ -57,34 +66,6 @@ DF_Loop:
     jb DF_Loop
     ret
 draw_field ENDP
-
-main PROC
-    call Randomize
-    call init_obstacles
-    call Clrscr
-    call draw_field
-GameLoop:
-    mov eax, 80
-    call Delay
-    mov bl, ' '
-    call draw_obstacles
-    call erase_player
-    call handle_input
-    call move_obstacles
-    mov bl, '#'
-    call draw_obstacles
-    call draw_player
-    jmp GameLoop
-main ENDP
-
-draw_player PROC
-    mov dh, PLAYER_ROW
-    mov dl, playerX
-    call Gotoxy
-    mov al, '@'
-    call WriteChar
-    ret
-draw_player ENDP
 
 spawn_obstacle PROC
     mov eax, FIELD_W
@@ -128,6 +109,7 @@ MO_Loop:
     inc obsY[esi]
     cmp obsY[esi], PLAYER_ROW
     jbe MO_Next
+    inc score                       
     call spawn_obstacle
 MO_Next:
     inc esi
@@ -136,4 +118,34 @@ MO_Next:
     ret
 move_obstacles ENDP
 
+draw_score PROC                     
+    mov dh, PLAYER_ROW+3
+    mov dl, 0
+    call Gotoxy
+    mov edx, OFFSET scoreMsg
+    call WriteString
+    mov eax, score
+    call WriteDec
+    ret
+draw_score ENDP
+
+main PROC
+    call Randomize
+    call init_obstacles
+    call Clrscr
+    call draw_field
+GameLoop:
+    mov eax, 80
+    call Delay
+    mov bl, ' '
+    call draw_obstacles
+    call erase_player
+    call handle_input
+    call move_obstacles
+    mov bl, '#'
+    call draw_obstacles
+    call draw_player
+    call draw_score                 
+    jmp GameLoop
+main ENDP
 END main
