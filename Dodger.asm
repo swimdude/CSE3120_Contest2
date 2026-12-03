@@ -60,6 +60,7 @@ draw_field ENDP
 
 main PROC
     call Randomize
+    call init_obstacles
     call Clrscr
     call draw_field
 GameLoop:
@@ -88,5 +89,18 @@ spawn_obstacle PROC
     mov obsY[esi], 0
     ret
 spawn_obstacle ENDP
+
+init_obstacles PROC
+    mov esi, 0
+IO_Loop:
+    call spawn_obstacle
+    mov eax, PLAYER_ROW
+    call RandomRange
+    mov obsY[esi], al
+    inc esi
+    cmp esi, NUM_OBS
+    jb IO_Loop
+    ret
+init_obstacles ENDP
 
 END main
