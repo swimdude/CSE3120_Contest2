@@ -27,4 +27,25 @@ draw_player PROC
     ret
 draw_player ENDP
 
+handle_input PROC
+    call ReadKey
+    jz HI_Done
+    cmp al, 'a'
+    je HI_Left
+    cmp al, 'd'
+    je HI_Right
+    jmp HI_Done
+HI_Left:
+    cmp playerX, 1
+    jbe HI_Done
+    dec playerX
+    jmp HI_Done
+HI_Right:
+    cmp playerX, FIELD_W
+    jae HI_Done
+    inc playerX
+HI_Done:
+    ret
+handle_input ENDP
+
 END main
