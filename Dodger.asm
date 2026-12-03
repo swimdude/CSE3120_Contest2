@@ -11,21 +11,6 @@ obsY    BYTE NUM_OBS DUP(0)
 score   DWORD 0
 
 .code
-main PROC
-    call Clrscr
-    call draw_player
-    call WaitMsg
-    exit
-main ENDP
-
-draw_player PROC
-    mov dh, PLAYER_ROW
-    mov dl, playerX
-    call Gotoxy
-    mov al, '@'
-    call WriteChar
-    ret
-draw_player ENDP
 
 handle_input PROC
     call ReadKey
@@ -47,5 +32,30 @@ HI_Right:
 HI_Done:
     ret
 handle_input ENDP
+
+erase_player PROC
+    mov dh, PLAYER_ROW
+    mov dl, playerX
+    call Gotoxy
+    mov al, ' '
+    call WriteChar
+    ret
+erase_player ENDP
+
+main PROC
+    call Clrscr
+    call draw_player
+    call WaitMsg
+    exit
+main ENDP
+
+draw_player PROC
+    mov dh, PLAYER_ROW
+    mov dl, playerX
+    call Gotoxy
+    mov al, '@'
+    call WriteChar
+    ret
+draw_player ENDP
 
 END main
