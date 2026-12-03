@@ -5,15 +5,17 @@ FIELD_W    = 40
 NUM_OBS    = 5
 
 .data
-playerX  BYTE 20
-obsX     BYTE NUM_OBS DUP(0)
-obsY     BYTE NUM_OBS DUP(0)
-score    DWORD 0
-scoreMsg BYTE "Score: ",0
-gameOver BYTE 0
-overMsg  BYTE "GAME OVER",0
-delayMs  DWORD 100
-againMsg BYTE "Play again? (y/n): ",0
+playerX   BYTE 20
+obsX      BYTE NUM_OBS DUP(0)
+obsY      BYTE NUM_OBS DUP(0)
+score     DWORD 0
+scoreMsg  BYTE "Score: ",0
+gameOver  BYTE 0
+overMsg   BYTE "GAME OVER",0
+delayMs   DWORD 100
+againMsg  BYTE "Play again? (y/n): ",0
+highScore DWORD 0
+bestMsg   BYTE "Best: ",0
 
 .code
 draw_player PROC
@@ -183,6 +185,16 @@ GameLoop:
     call Gotoxy
     mov edx, OFFSET overMsg
     call WriteString
+    call Crlf
+    mov eax, score
+    cmp eax, highScore
+    jbe NoBest
+    mov highScore, eax
+NoBest:
+    mov edx, OFFSET bestMsg
+    call WriteString
+    mov eax, highScore
+    call WriteDec
     call Crlf
     mov eax, 500
     call Delay
