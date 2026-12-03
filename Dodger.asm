@@ -12,6 +12,7 @@ score    DWORD 0
 scoreMsg BYTE "Score: ",0
 gameOver BYTE 0
 overMsg  BYTE "GAME OVER",0
+delayMs  DWORD 100
 
 .code
 draw_player PROC
@@ -124,6 +125,10 @@ MO_Loop:
     jmp MO_Next
 MO_Respawn:
     inc score
+    cmp delayMs, 40
+    jbe MO_Spawn
+    sub delayMs, 2
+MO_Spawn:
     call spawn_obstacle
 MO_Next:
     inc esi
@@ -149,7 +154,7 @@ main PROC
     call Clrscr
     call draw_field
 GameLoop:
-    mov eax, 80
+    mov eax, delayMs
     call Delay
     mov bl, ' '
     call draw_obstacles
