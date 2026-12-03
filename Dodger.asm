@@ -9,7 +9,8 @@ playerX  BYTE 20
 obsX     BYTE NUM_OBS DUP(0)
 obsY     BYTE NUM_OBS DUP(0)
 score    DWORD 0
-scoreMsg BYTE "Score: ",0          
+scoreMsg BYTE "Score: ",0
+gameOver BYTE 0
 
 .code
 draw_player PROC
@@ -108,8 +109,15 @@ move_obstacles PROC
 MO_Loop:
     inc obsY[esi]
     cmp obsY[esi], PLAYER_ROW
-    jbe MO_Next
-    inc score                       
+    jb MO_Next
+    ja MO_Respawn
+    mov al, obsX[esi]
+    cmp al, playerX
+    jne MO_Next
+    mov gameOver, 1
+    jmp MO_Next
+MO_Respawn:
+    inc score
     call spawn_obstacle
 MO_Next:
     inc esi
@@ -118,7 +126,7 @@ MO_Next:
     ret
 move_obstacles ENDP
 
-draw_score PROC                     
+draw_score PROC
     mov dh, PLAYER_ROW+3
     mov dl, 0
     call Gotoxy
@@ -145,7 +153,7 @@ GameLoop:
     mov bl, '#'
     call draw_obstacles
     call draw_player
-    call draw_score                 
+    call draw_score
     jmp GameLoop
 main ENDP
 END main
