@@ -148,9 +148,19 @@ draw_score PROC
     ret
 draw_score ENDP
 
+reset_game PROC
+    mov playerX, 20
+    mov score, 0
+    mov gameOver, 0
+    mov delayMs, 100
+    call init_obstacles
+    ret
+reset_game ENDP
+
 main PROC
     call Randomize
-    call init_obstacles
+NewGame:
+    call reset_game
     call Clrscr
     call draw_field
 GameLoop:
