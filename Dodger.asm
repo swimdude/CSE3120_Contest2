@@ -39,6 +39,8 @@ handle_input PROC
     je HI_Left
     cmp al, 'd'
     je HI_Right
+    cmp al, 'q'
+    je HI_Quit
     jmp HI_Done
 HI_Left:
     cmp playerX, 1
@@ -49,6 +51,9 @@ HI_Right:
     cmp playerX, FIELD_W
     jae HI_Done
     inc playerX
+    jmp HI_Done
+HI_Quit:
+    mov gameOver, 1
 HI_Done:
     ret
 handle_input ENDP
