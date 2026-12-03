@@ -43,10 +43,15 @@ erase_player PROC
 erase_player ENDP
 
 main PROC
+    call Randomize
     call Clrscr
+GameLoop:
+    mov eax, 80
+    call Delay
+    call erase_player
+    call handle_input
     call draw_player
-    call WaitMsg
-    exit
+    jmp GameLoop
 main ENDP
 
 draw_player PROC
